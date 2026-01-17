@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>A letter for you my love</title>
+<style>
+  /* Reset */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html,body { height: 100%; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+    background: linear-gradient(135deg,#ffd1dc,#ffb6c1);
+    /* allow scrolling on small screens and when letter is long */
+    overflow: auto;
+    -webkit-font-smoothing: antialiased;
+    color: #222;
+    padding-bottom: 40px; /* breathing room on very small screens */
+  }
+
+  /* Site title (responsive size) */
+  .title {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #fff;
+    font-size: clamp(1.25rem, 4.2vw, 2rem);
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* Floating hearts (background) */
+  .hearts { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .bg-heart {
+    position: absolute;
+    bottom: -40px;
+    width: 14px;
+    height: 14px;
+    background: rgba(255,255,255,0.75);
+    transform: rotate(45deg);
+    animation: floatUp linear infinite;
+  }
+  .bg-heart::before, .bg-heart::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 50%;
+  }
+  .bg-heart::before { top: -7px; left: 0; }
+  .bg-heart::after  { left: -7px; top: 0; }
+
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+  }
+
+  /* Center column - in the normal flow so page height grows when letter opens */
+  .center {
+    position: relative;
+    margin: 120px auto 24px; /* below the title */
+    width: 100%;
+    max-width: 780px;
+    z-index: 3;
+    text-align: center;
+    pointer-events: none; /* allow envelope to be clicked only where intended */
+    padding: 0 20px;
+  }
+
+  /* Envelope (acts like a button) */
+  .envelope {
+    pointer-events: auto;
+    display: inline-block;
+    position: relative;
+    width: 210px;
+    height: 125px;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.15);
+    margin-bottom: 14px;
+    cursor: pointer;
+    outline: none;
+    border: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .envelope:focus { box-shadow: 0 14px 32px rgba(0,0,0,0.22), 0 0 0 4px rgba(255,107,129,0.12); }
+
+  /* Heart seal */
+  .seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) rotate(45deg);
+    width: 16px;
+    height: 16px;
+    background: #ff6b81;
+  }
+  .seal::before, .seal::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #ff6b81;
+    border-radius: 50%;
+  }
+  .seal::before { top: -8px; left: 0; }
+  .seal::after  { left: -8px; top: 0; }
+
+  /* Letter (hidden by default) — flexible sizing + scroll when very tall */
+  .letter {
+    display: none;               /* hidden until envelope is clicked */
+    pointer-events: auto;
+    margin: 0 auto 14px;
+    width: auto;
+    min-width: 220px;
+    max-width: calc(100% - 40px);
+    background: #fffdfa;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    padding: 22px;
+    text-align: left;
+    line-height: 1.45;
+    color: #333;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: auto;                     /* let the letter scroll if it's taller than viewport */
+    -webkit-overflow-scrolling: touch;  /* smooth scrolling on iOS */
+    max-height: 70vh;                   /* keeps letter readable on small screens */
+    word-break: break-word;
+  }
+
+  .letter h2 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    color: #c23a5b;
+  }
+
+  .letter p {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  /* Instruction text */
+  .message {
+    color: #fff;
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.3px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    opacity: 0.98;
+    margin-top: 6px;
+  }
+
+  /* Make the envelope touch-friendly and adjust sizes on small screens */
+  @media (max-width:720px){
+    .letter { padding: 18px; min-width: 190px; max-height: 72vh; }
+  }
+  @media (max-width:420px){
+    .envelope { width: 190px; height: 110px; } /* larger tap area relative to screen */
+    .seal, .seal::before, .seal::after { width: 14px; height: 14px; }
+    .letter { padding: 16px; max-height: 75vh; min-width: 160px; }
+    .center { margin: 100px auto 20px; padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="title">A letter for you my love</div>
+
+  <div class="hearts">
+    <div class="bg-heart" style="left:10%; animation-duration:8s;"></div>
+    <div class="bg-heart" style="left:22%; animation-duration:11s;"></div>
+    <div class="bg-heart" style="left:34%; animation-duration:9s;"></div>
+    <div class="bg-heart" style="left:48%; animation-duration:7.5s;"></div>
+    <div class="bg-heart" style="left:62%; animation-duration:10.5s;"></div>
+    <div class="bg-heart" style="left:78%; animation-duration:8.5s;"></div>
+    <div class="bg-heart" style="left:90%; animation-duration:9.5s;"></div>
+  </div>
+
+  <div class="center" role="region" aria-label="Main content">
+    <div class="envelope" id="envelope" role="button" tabindex="0"
+         aria-pressed="false" aria-controls="letter" aria-label="Open the love letter">
+      <div class="seal" aria-hidden="true"></div>
+    </div>
+
+    <div class="letter" id="letter" aria-hidden="true">
+      <h2>My shy red tomato,</h2>
+      <!-- your letter content -->
+      <p>
+        It's been a month jab se hmne ek doosre se mille par pta ni kyu aur kaise hum aise ek doosre ke itne close hogye. Thank you my love for giving me my favourite month of my life my love this is a little thank you from me.
+      </p>
+      <p>
+        Aapko pta h ki mein kitna old school hu aur mujhe yeh bhi pta h ki aap old school ho, to jab se hum ek saath haina mein chahta tha ki mein aapko aise letter likhu.
+        Par ab wo to possible h to mujhe naya tareeka figure out krna pda and I hope aapko acha lgge. And also I have never much of a writer but this is my try to be one, please bear with me haan.
+      </p>
+      <p>
+        You make me the happiest I have even been my love. You make me feel special, you make me feel good about myself mtlb it's like I like myself better when i am with you and trust me when i say this only you can make me feel this way my love.
+        Jab bhi i feel low at any point ya fer i have even the slightest discomfort na i just look at my wallpaper and immediately mera mood uplift ho jaata h.
+        I can never thank god enough for blessing my life with you my love. Meri aisi boring si life mein aap itna glamour leke aaye, itna fun leeke aaye. 
+        I love you my love boht boht boht boht jyada and when i saw na ki i love you I mean i love you and everything of yours mtlb everything even tho everything about you is so good.
+        I love your hair, your eyes, your voice, your doubts, your passion, you insecurities, your mood swings, your anger, you trying to do aise nakli mukli kalesh with me, your reaction when you see me ya fer koi photo of mine, literally everything about you my love I just love it so much.
+        I promise I will always be there by your side my love, your ups your downs your achivement your everything my love.
+        If I could give you i will give you the ability to look at yourself from my eyes, you will see that you are the cutest, prettiest, hottest my love.
+        Ek to tum itni pyaari, upar se itni cute, upar se tumhari awaaz, tumhara mere liyen pyaar, tum khud, aur tum hadd se jyada hot btao kaise mujhe pyaar na aaye aapke liyen.     
+      </p>
+      <p>
+        Pta h i really really want to meet you my love bss unfortunately abhi i dont have enough power to do so, but itna i can promise you jis din mujhe aisa thoda sa bhi chance milla na hmare milne na i will pkka take that chance.
+        I love you my love.
+      </p>
+      <p style="margin-top:8px; font-style:italic; color:#7b3b4a;">— yours and only yours puchkuu muchkuu</p>
+    </div>
+
+    <div class="message" id="instruction">Click to open</div>
+  </div>
+
+<script>
+  (function () {
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const instruction = document.getElementById('instruction');
+
+    function showLetter() {
+      letter.style.display = 'block';
+      letter.setAttribute('aria-hidden', 'false');
+      envelope.setAttribute('aria-pressed', 'true');
+      instruction.textContent = 'Click the envelope to close';
+      // ensure letter is visible in viewport when opened
+      setTimeout(() => {
+        letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 0);
+    }
+
+    function hideLetter() {
+      letter.style.display = 'none';
+      letter.setAttribute('aria-hidden', 'true');
+      envelope.setAttribute('aria-pressed', 'false');
+      instruction.textContent = 'Click to open';
+    }
+
+    function toggle() {
+      const open = envelope.getAttribute('aria-pressed') === 'true';
+      if (open) hideLetter(); else showLetter();
+    }
+
+    envelope.addEventListener('click', toggle);
+    envelope.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+        ev.preventDefault();
+        toggle();
+      }
+    });
+
+    document.addEventListener('click', function (ev) {
+      const target = ev.target;
+      if (!envelope.contains(target) && !letter.contains(target)) {
+        if (envelope.getAttribute('aria-pressed') === 'true') {
+          hideLetter();
+        }
+      }
+    }, true);
+  })();
+</script>
+</body>
+</html>
